@@ -718,6 +718,7 @@ if __name__ == "__main__":
         folder_to_save_reports_to=None,
         skip_previously_forecasted_questions=True,
         extra_metadata_in_explanation=True,
+        llms={"researcher": "keenable"},
         # llms={
         #     "default": GeneralLlm(
         #         model="openrouter/openai/gpt-4o",
