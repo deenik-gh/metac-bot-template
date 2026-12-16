@@ -225,6 +225,7 @@ class FallTemplateBot2026(ForecastBot):
             (d) A brief description of a scenario that results in a Yes outcome.
 
             You write your rationale remembering that good forecasters put extra weight on the status quo outcome since the world changes slowly most of the time.
+            Start from a base rate (how often comparable events happen in a comparable time window), then adjust for the specific evidence. If the research shows the outcome is already effectively settled, say so and be confident.
             {self._get_conditional_disclaimer_if_necessary(question)}
 
             The last thing you write is your final answer as: "Probability: ZZ%", 0-100
@@ -710,15 +711,17 @@ if __name__ == "__main__":
     # Configure the bot. The `llms=` block below is commented out to use
     # whichever default models forecasting-tools picks based on your env vars;
     # uncomment and edit to pin specific models.
-    template_bot = FallTemplateBot2026(
+    from deenik_bot import DeenikBot, build_llms
+
+    template_bot = DeenikBot(
         research_reports_per_question=1,
-        predictions_per_research_report=5,
+        predictions_per_research_report=6,  # split evenly across the two forecaster models
         use_research_summary_to_forecast=False,
         publish_reports_to_metaculus=publish_to_metaculus,
         folder_to_save_reports_to=None,
         skip_previously_forecasted_questions=True,
         extra_metadata_in_explanation=True,
-        llms={"researcher": "keenable"},
+        llms=build_llms(),
         # llms={
         #     "default": GeneralLlm(
         #         model="openrouter/openai/gpt-4o",
